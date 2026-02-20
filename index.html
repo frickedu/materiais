@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolos em Tomografia Computadorizada - Guia Prático</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .organogram-line { stroke: #6366f1; stroke-width: 2; fill: none; }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .tab-active { border-bottom: 3px solid #6366f1; color: #6366f1; }
+        .contrast-indicator { background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%); }
+        .no-contrast-indicator { background: linear-gradient(90deg, #34d399 0%, #10b981 100%); }
+        .organogram-node { transition: all 0.3s ease; cursor: pointer; }
+        .organogram-node:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .flow-arrow { animation: flow 2s linear infinite; }
+        @keyframes flow { 0% { stroke-dashoffset: 20; } 100% { stroke-dashoffset: 0; } }
+        .expandable-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out; }
+        .expandable-content.active { max-height: 2000px; }
+        .protocol-card { border-left: 4px solid transparent; transition: all 0.3s; }
+        .protocol-card.contrast { border-left-color: #f59e0b; }
+        .protocol-card.no-contrast { border-left-color: #10b981; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header -->
+    <header class="gradient-bg text-white py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-4">
+                <i data-lucide="scan" class="w-10 h-10"></i>
+                <span class="text-sm font-semibold tracking-wider uppercase opacity-90">Radiologia Diagnóstica</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+                Protocolos em<br>Tomografia Computadorizada
+            </h1>
+            <p class="text-xl opacity-90 max-w-2xl">
+                Guia prático de sequências com e sem contraste: indicações, técnicas e decisões clínicas
+            </p>
+            <div class="mt-8 flex gap-4 flex-wrap">
+                <div class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                    <span class="text-sm font-medium">Sem Contraste</span>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                    <span class="text-sm font-medium">Com Contraste</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 bg-white shadow-md z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex overflow-x-auto gap-8 py-4 text-sm font-medium text-slate-600">
+                <a href="#fundamentos" class="hover:text-indigo-600 whitespace-nowrap transition-colors">Fundamentos</a>
+                <a href="#decisao" class="hover:text-indigo-600 whitespace-nowrap transition-colors">Árvore de Decisão</a>
+                <a href="#protocolos" class="hover:text-indigo-600 whitespace-nowrap transition-colors">Protocolos por Região</a>
+                <a href="#fases" class="hover:text-indigo-600 whitespace-nowrap transition-colors">Fases do Contraste</a>
+                <a href="#parametros" class="hover:text-indigo-600 whitespace-nowrap transition-colors">Parâmetros Técnicos</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- Seção 1: Fundamentos -->
+        <section id="fundamentos" class="space-y-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Fundamentos dos Protocolos TC</h2>
+                <p class="text-slate-600 text-lg">
+                    A escolha entre exame com ou sem contraste depende da indicação clínica, 
+                    estruturas de interesse e características do paciente.
+                </p>
+            </div>
+
+            <!-- Cards de Fundamentos -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Sem Contraste -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border-t-4 border-emerald-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-emerald-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Sem Contraste</h3>
+                            <p class="text-emerald-600 font-medium">Não Invasivo</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700">Primeira linha para muitas avaliações</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700">Ideal para calcificações e ossos</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700">Sem risco de reação alérgica</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700">Função renal não é fator limitante</span>
+                        </li>
+                    </ul>
+
+                    <div class="bg-emerald-50 rounded-lg p-4 border border-emerald-200">
+                        <h4 class="font-semibold text-emerald-900 mb-2">Principais Indicações:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-emerald-700 border border-emerald-200">Trauma</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-emerald-700 border border-emerald-200">Calcificações</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-emerald-700 border border-emerald-200">Hemorragia Aguda</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-emerald-700 border border-emerald-200">Pediatria</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Com Contraste -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border-t-4 border-amber-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center">
+                            <i data-lucide="activity" class="w-8 h-8 text-amber-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Com Contraste</h3>
+                            <p class="text-amber-600 font-medium">Realce Vascular e de Órgãos</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700">Avaliação de vascularização</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700">Caracterização de lesões</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700">Estadiamento oncológico</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700">Delineamento de coleções</span>
+                        </li>
+                    </ul>
+
+                    <div class="bg-amber-50 rounded-lg p-4 border border-amber-200">
+                        <h4 class="font-semibold text-amber-900 mb-2">Principais Indicações:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-amber-700 border border-amber-200">Oncologia</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-amber-700 border border-amber-200">Vascular</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-amber-700 border border-amber-200">Inflamatório</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-amber-700 border border-amber-200">Abdome Agudo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: Árvore de Decisão Interativa -->
+        <section id="decisao" class="bg-white rounded-3xl p-8 shadow-xl">
+            <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Árvore de Decisão Clínica</h2>
+            
+            <div class="relative overflow-x-auto">
+                <svg viewBox="0 0 1000 600" class="w-full min-w-[800px] h-auto">
+                    <!-- Definições de gradientes e marcadores -->
+                    <defs>
+                        <linearGradient id="gradStart" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                        </linearGradient>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#6366f1" />
+                        </marker>
+                    </defs>
+
+                    <!-- Nó Inicial -->
+                    <rect x="400" y="20" width="200" height="60" rx="30" fill="url(#gradStart)" class="organogram-node"/>
+                    <text x="500" y="55" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Solicitação de TC</text>
+
+                    <!-- Linhas do primeiro nível -->
+                    <line x1="500" y1="80" x2="500" y2="120" class="organogram-line" marker-end="url(#arrowhead)"/>
+                    <line x1="500" y1="120" x2="250" y2="120" class="organogram-line"/>
+                    <line x1="500" y1="120" x2="750" y2="120" class="organogram-line"/>
+                    <line x1="250" y1="120" x2="250" y2="160" class="organogram-line" marker-end="url(#arrowhead)"/>
+                    <line x1="750" y1="120" x2="750" y2="160" class="organogram-line" marker-end="url(#arrowhead)"/>
+
+                    <!-- Nó 2: Suspeita Clínica -->
+                    <rect x="150" y="160" width="200" height="60" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" class="organogram-node"/>
+                    <text x="250" y="195" text-anchor="middle" fill="#065f46" font-size="13" font-weight="600">SEM contraste indicado?</text>
+
+                    <rect x="650" y="160" width="200" height="60" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" class="organogram-node"/>
+                    <text x="750" y="195" text-anchor="middle" fill="#92400e" font-size="13" font-weight="600">COM contraste indicado?</text>
+
+                    <!-- Linhas para critérios -->
+                    <line x1="250" y1="220" x2="250" y2="260" class="organogram-line"/>
+                    <line x1="250" y1="260" x2="100" y2="260" class="organogram-line"/>
+                    <line x1="250" y1="260" x2="400" y2="260" class="organogram-line"/>
+                    <line x1="100" y1="260" x2="100" y2="300" class="organogram-line" marker-end="url(#arrowhead)"/>
+                    <line x1="400" y1="260" x2="400" y2="300" class="organogram-line" marker-end="url(#arrowhead)"/>
+
+                    <line x1="750" y1="220" x2="750" y2="260" class="organogram-line"/>
+                    <line x1="750" y1="260" x2="600" y2="260" class="organogram-line"/>
+                    <line x1="750" y1="260" x2="900" y2="260" class="organogram-line"/>
+                    <line x1="600" y1="260" x2="600" y2="300" class="organogram-line" marker-end="url(#arrowhead)"/>
+                    <line x1="900" y1="260" x2="900" y2="300" class="organogram-line" marker-end="url(#arrowhead)"/>
+
+                    <!-- Critérios -->
+                    <rect x="20" y="300" width="160" height="70" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+                    <text x="100" y="330" text-anchor="middle" fill="#065f46" font-size="11">• Trauma</text>
+                    <text x="100" y="348" text-anchor="middle" fill="#065f46" font-size="11">• Calcificações</text>
+                    <text x="100" y="366" text-anchor="middle" fill="#065f46" font-size="11">• Hemorragia</text>
+
+                    <rect x="320" y="300" width="160" height="70" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+                    <text x="400" y="330" text-anchor="middle" fill="#065f46" font-size="11">• Acomp. de lesão</text>
+                    <text x="400" y="348" text-anchor="middle" fill="#065f46" font-size="11">• Pediatria</text>
+                    <text x="400" y="366" text-anchor="middle" fill="#065f46" font-size="11">• Função renal ↓</text>
+
+                    <rect x="520" y="300" width="160" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+                    <text x="600" y="330" text-anchor="middle" fill="#92400e" font-size="11">• Massas/Neoplasias</text>
+                    <text x="600" y="348" text-anchor="middle" fill="#92400e" font-size="11">• Inflamação</text>
+                    <text x="600" y="366" text-anchor="middle" fill="#92400e" font-size="11">• Isquemia</text>
+
+                    <rect x="820" y="300" width="160" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+                    <text x="900" y="330" text-anchor="middle" fill="#92400e" font-size="11">• Vasos (Aorta/TEP)</text>
+                    <text x="900" y="348" text-anchor="middle" fill="#92400e" font-size="11">• Caracterização</text>
+                    <text x="900" y="366" text-anchor="middle" fill="#92400e" font-size="11">• Delineamento</text>
+
+                    <!-- Linhas para decisões -->
+                    <line x1="100" y1="370" x2="100" y2="420" class="organogram-line" marker-end="url(#arrowhead)"/>
+                    <line x1="400" y1="370" x2="400" y2="420" class="organogram-line" marker-end="url(#arrowhead)"/>
+                    <line x1="600" y1="370" x2="600" y2="420" class="organogram-line" marker-end="url(#arrowhead)"/>
+                    <line x1="900" y1="370" x2="900" y2="420" class="organogram-line" marker-end="url(#arrowhead)"/>
+
+                    <!-- Decisões Finais -->
+                    <rect x="20" y="420" width="160" height="50" rx="25" fill="#10b981" class="organogram-node"/>
+                    <text x="100" y="450" text-anchor="middle" fill="white" font-size="12" font-weight="bold">TC SIMPLES</text>
+
+                    <rect x="320" y="420" width="160" height="50" rx="25" fill="#10b981" class="organogram-node"/>
+                    <text x="400" y="450" text-anchor="middle" fill="white" font-size="12" font-weight="bold">TC SIMPLES</text>
+
+                    <rect x="520" y="420" width="160" height="50" rx="25" fill="#f59e0b" class="organogram-node"/>
+                    <text x="600" y="450" text-anchor="middle" fill="white" font-size="12" font-weight="bold">TC CONTRASTE</text>
+
+                    <rect x="820" y="420" width="160" height="50" rx="25" fill="#f59e0b" class="organogram-node"/>
+                    <text x="900" y="450" text-anchor="middle" fill="white" font-size="12" font-weight="bold">TC CONTRASTE</text>
+
+                    <!-- Nota de segurança -->
+                    <rect x="300" y="500" width="400" height="80" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,5"/>
+                    <text x="500" y="530" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="bold">⚠️ AVALIAÇÃO DE SEGURANÇA</text>
+                    <text x="500" y="550" text-anchor="middle" fill="#991b1b" font-size="11">Função renal (TFG >30) • História alérgica • Gravidez</text>
+                    <text x="500" y="570" text-anchor="middle" fill="#991b1b" font-size="11">Interação medicamentosa • Idade pediátrica</text>
+                </svg>
+            </div>
+
+            <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm">
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <h4 class="font-bold text-red-800 mb-2 flex items-center gap-2">
+                        <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                        Contraindicações Absolutas
+                    </h4>
+                    <ul class="text-red-700 space-y-1">
+                        <li>• Anafilaxia prévia ao contraste iodado</li>
+                        <li>• Insuficiência renal aguda não dialítica</li>
+                        <li>• Gravidez (relativa, depende da urgência)</li>
+                    </ul>
+                </div>
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <h4 class="font-bold text-yellow-800 mb-2 flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                        Precauções
+                    </h4>
+                    <ul class="text-yellow-700 space-y-1">
+                        <li>• TFG 30-60: Hidratação + dose mínima</li>
+                        <li>• Metformina: suspender 48h pós-exame</li>
+                        <li>• Tireoide: risco de disfunção</li>
+                    </ul>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 class="font-bold text-blue-800 mb-2 flex items-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4"></i>
+                        Dicas Práticas
+                    </h4>
+                    <ul class="text-blue-700 space-y-1">
+                        <li>• Jejum 4-6h para contraste IV</li>
+                        <li>• Bomba de infusão: taxa 3-5 mL/s</li>
+                        <li>• Volume total: 1.5-2 mL/kg (máx 150mL)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 3: Protocolos por Região -->
+        <section id="protocolos" class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Protocolos por Região Anatômica</h2>
+                <p class="text-slate-600">Selecione a região para visualizar os protocolos específicos</p>
+            </div>
+
+            <!-- Tabs de Regiões -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8" id="regionTabs">
+                <button onclick="switchRegion('cranio')" class="region-tab px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all font-medium text-slate-700 hover:text-indigo-600 border-2 border-transparent hover:border-indigo-200 active" data-region="cranio">
+                    Crânio
+                </button>
+                <button onclick="switchRegion('torax')" class="region-tab px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all font-medium text-slate-700 hover:text-indigo-600 border-2 border-transparent hover:border-indigo-200" data-region="torax">
+                    Tórax
+                </button>
+                <button onclick="switchRegion('abdome')" class="region-tab px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all font-medium text-slate-700 hover:text-indigo-600 border-2 border-transparent hover:border-indigo-200" data-region="abdome">
+                    Abdome
+                </button>
+                <button onclick="switchRegion('pelve')" class="region-tab px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all font-medium text-slate-700 hover:text-indigo-600 border-2 border-transparent hover:border-indigo-200" data-region="pelve">
+                    Pelve
+                </button>
+                <button onclick="switchRegion('vasos')" class="region-tab px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all font-medium text-slate-700 hover:text-indigo-600 border-2 border-transparent hover:border-indigo-200" data-region="vasos">
+                    Vasos
+                </button>
+                <button onclick="switchRegion('ms')" class="region-tab px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg transition-all font-medium text-slate-700 hover:text-indigo-600 border-2 border-transparent hover:border-indigo-200" data-region="ms">
+                    Musculoesquelético
+                </button>
+            </div>
+
+            <!-- Conteúdo das Regiões -->
+            <div id="regionContent" class="space-y-6">
+                
+                <!-- CRÂNIO -->
+                <div id="cranio" class="region-content">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <!-- Sem Contraste -->
+                        <div class="protocol-card no-contrast bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="bg-emerald-500 text-white px-6 py-4 flex justify-between items-center">
+                                <h3 class="text-xl font-bold flex items-center gap-2">
+                                    <i data-lucide="brain" class="w-6 h-6"></i>
+                                    TC de Crânio Simples
+                                </h3>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Sem Contraste</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 mb-2">Indicações Principais:</h4>
+                                    <ul class="space-y-2 text-slate-700">
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Trauma cranioencefálico (primeira linha)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Hemorragia intracraniana aguda</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Fraturas de crânio e face</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Calcificações (físiológicas/patológicas)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>AVC hemorrágico (primeira linha)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Hidrocefalia de vias</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                                    <h4 class="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                                        <i data-lucide="settings" class="w-4 h-4"></i>
+                                        Parâmetros Técnicos
+                                    </h4>
+                                    <div class="grid grid-cols-2 gap-2 text-sm">
+                                        <div><span class="text-slate-500">Corte:</span> <span class="font-medium">2.5-5 mm</span></div>
+                                        <div><span class="text-slate-500">Reconstrução:</span> <span class="font-medium">Osso e cérebro</span></div>
+                                        <div><span class="text-slate-500">FOV:</span> <span class="font-medium">25 cm</span></div>
+                                        <div><span class="text-slate-500">kV/mAs:</span> <span class="font-medium">120-140/300-400</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-emerald-900 mb-2">Dicas de Interpretação:</h4>
+                                    <p class="text-sm text-emerald-800">
+                                        Hematoma agudo: hiperdenso (60-80 HU). Edema: hipodenso. 
+                                        Fraturas: janela de osso (WW 4000, WL 700). 
+                                        Use reconstruções coronárias e sagitais para fraturas de base do crânio.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Com Contraste -->
+                        <div class="protocol-card contrast bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="bg-amber-500 text-white px-6 py-4 flex justify-between items-center">
+                                <h3 class="text-xl font-bold flex items-center gap-2">
+                                    <i data-lucide="scan" class="w-6 h-6"></i>
+                                    TC de Crânio com Contraste
+                                </h3>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Com Contraste</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 mb-2">Indicações Principais:</h4>
+                                    <ul class="space-y-2 text-slate-700">
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Neoplasias primárias ou metastáticas</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Abscessos cerebrais</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Processos inflamatórios (neurocisticercose ativa)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>AVC isquêmico subagudo (janela terapêutica)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Doenças desmielinizantes ativas</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Fístulas e malformações vasculares</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                                    <h4 class="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                                        <i data-lucide="clock" class="w-4 h-4"></i>
+                                        Fase de Aquisição
+                                    </h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between items-center p-2 bg-white rounded border">
+                                            <span class="font-medium">Fase Venosa</span>
+                                            <span class="text-amber-600">60-90 segundos</span>
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-1">
+                                            Permite melhor realce das lesões e do endotélio vascular. 
+                                            Fase arterial raramente necessária exceto para AVMs.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-amber-900 mb-2">Padrão de Realce:</h4>
+                                    <p class="text-sm text-amber-800">
+                                        Neoplasias: realce heterogêneo com áreas de necrose. 
+                                        Abscesso: realce em anel com centro hipodenso. 
+                                        Metástases: múltiplas lesões com realce nodular ou em anel.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Esquema Didático Crânio -->
+                    <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6 text-center">Esquema de Aquisição - TC de Crânio</h3>
+                        <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-32 h-32 rounded-full bg-slate-100 border-4 border-slate-300 flex items-center justify-center mb-2">
+                                    <span class="text-2xl font-bold text-slate-600">0s</span>
+                                </div>
+                                <span class="font-medium text-slate-700">Pré-contraste</span>
+                                <span class="text-sm text-slate-500">Baseline</span>
+                            </div>
+                            
+                            <div class="hidden md:block w-24 h-1 bg-slate-300 relative">
+                                <div class="absolute -top-1 left-1/2 transform -translate-x-1/2">
+                                    <i data-lucide="chevron-right" class="w-6 h-6 text-slate-400"></i>
+                                </div>
+                            </div>
+                            <div class="md:hidden h-12 w-1 bg-slate-300"></div>
+
+                            <div class="flex flex-col items-center">
+                                <div class="w-32 h-32 rounded-full bg-amber-100 border-4 border-amber-400 flex items-center justify-center mb-2 relative">
+                                    <div class="absolute inset-0 rounded-full border-4 border-amber-400 border-t-transparent animate-spin"></div>
+                                    <span class="text-2xl font-bold text-amber-600">Inj.</span>
+                                </div>
+                                <span class="font-medium text-amber-700">Injeção</span>
+                                <span class="text-sm text-amber-600">3-5 mL/s</span>
+                            </div>
+
+                            <div class="hidden md:block w-24 h-1 bg-slate-300 relative">
+                                <div class="absolute -top-1 left-1/2 transform -translate-x-1/2">
+                                    <i data-lucide="chevron-right" class="w-6 h-6 text-slate-400"></i>
+                                </div>
+                            </div>
+                            <div class="md:hidden h-12 w-1 bg-slate-300"></div>
+
+                            <div class="flex flex-col items-center">
+                                <div class="w-32 h-32 rounded-full bg-indigo-100 border-4 border-indigo-500 flex items-center justify-center mb-2">
+                                    <span class="text-2xl font-bold text-indigo-600">60s</span>
+                                </div>
+                                <span class="font-medium text-indigo-700">Fase Venosa</span>
+                                <span class="text-sm text-indigo-600">Aquisição Principal</span>
+                            </div>
+
+                            <div class="hidden md:block w-24 h-1 bg-slate-300 relative">
+                                <div class="absolute -top-1 left-1/2 transform -translate-x-1/2">
+                                    <i data-lucide="chevron-right" class="w-6 h-6 text-slate-400"></i>
+                                </div>
+                            </div>
+                            <div class="md:hidden h-12 w-1 bg-slate-300"></div>
+
+                            <div class="flex flex-col items-center">
+                                <div class="w-32 h-32 rounded-full bg-purple-100 border-4 border-purple-500 flex items-center justify-center mb-2">
+                                    <span class="text-2xl font-bold text-purple-600">3-5min</span>
+                                </div>
+                                <span class="font-medium text-purple-700">Fase Tardia</span>
+                                <span class="text-sm text-purple-600">Opcional</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TÓRAX -->
+                <div id="torax" class="region-content hidden">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <!-- Sem Contraste -->
+                        <div class="protocol-card no-contrast bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="bg-emerald-500 text-white px-6 py-4 flex justify-between items-center">
+                                <h3 class="text-xl font-bold flex items-center gap-2">
+                                    <i data-lucide="lungs" class="w-6 h-6"></i>
+                                    TC de Tórax Simples
+                                </h3>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Sem Contraste</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 mb-2">Indicações Principais:</h4>
+                                    <ul class="space-y-2 text-slate-700">
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Pneumonia de acompanhamento</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Enfisema e doença pulmonar obstrutiva</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Doença pulmonar intersticial (fibrose)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Pneumotórax e derrame pleural</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Nódulos com calcificação benigna</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Screening de câncer de pulmão (Baixa Dose)</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                                    <h4 class="font-semibold text-slate-900 mb-2">Técnica Especial: Baixa Dose</h4>
+                                    <div class="space-y-2 text-sm text-slate-700">
+                                        <p><strong>Indicação:</strong> Rastreamento de câncer de pulmão em fumantes</p>
+                                        <p><strong>Parâmetros:</strong> 20-30 mAs, 100-120 kV</p>
+                                        <p><strong>Dose:</strong> ~1-2 mSv (vs 7-10 mSv convencional)</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-emerald-900 mb-2">Janelas de Visualização:</h4>
+                                    <div class="grid grid-cols-2 gap-2 text-sm">
+                                        <div class="bg-white p-2 rounded border border-emerald-200">
+                                            <span class="font-bold text-emerald-700">Pulmonar:</span><br>
+                                            WW 1500, WL -600
+                                        </div>
+                                        <div class="bg-white p-2 rounded border border-emerald-200">
+                                            <span class="font-bold text-emerald-700">Mediastino:</span><br>
+                                            WW 400, WL 40
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Com Contraste -->
+                        <div class="protocol-card contrast bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="bg-amber-500 text-white px-6 py-4 flex justify-between items-center">
+                                <h3 class="text-xl font-bold flex items-center gap-2">
+                                    <i data-lucide="activity" class="w-6 h-6"></i>
+                                    TC de Tórax com Contraste
+                                </h3>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Com Contraste</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 mb-2">Indicações Principais:</h4>
+                                    <ul class="space-y-2 text-slate-700">
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Caracterização de massas pulmonares</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Estadiamento de neoplasias</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Avaliação de linfonodos mediastínicos</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Doenças vasculares (TEP, aneurismas)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Dissecção de aorta</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Síndrome da veia cava superior</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                                    <h4 class="font-semibold text-slate-900 mb-2">Fases de Aquisição:</h4>
+                                    <div class="space-y-2">
+                                        <div class="flex items-center justify-between p-2 bg-white rounded border text-sm">
+                                            <span class="font-medium">Arterial (Angio-TC)</span>
+                                            <span class="text-amber-600 font-bold">15-25 seg</span>
+                                        </div>
+                                        <div class="flex items-center justify-between p-2 bg-white rounded border text-sm">
+                                            <span class="font-medium">Venosa (Pulmonar)</span>
+                                            <span class="text-amber-600 font-bold">60-70 seg</span>
+                                        </div>
+                                        <div class="flex items-center justify-between p-2 bg-white rounded border text-sm">
+                                            <span class="font-medium">Tardia (Neoplasias)</span>
+                                            <span class="text-amber-600 font-bold">3-5 min</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-amber-900 mb-2">TC de Alta Resolução (TCAR):</h4>
+                                    <p class="text-sm text-amber-800 mb-2">
+                                        <strong>Sem contraste</strong> - Corte fino (0,6-1,25 mm) com reconstrução algoritmo de alta resolução.
+                                    </p>
+                                    <p class="text-xs text-amber-700">
+                                        Indicações: Fibrose pulmonar, bronquiectasias, pneumoconioses, 
+                                        doença intersticial difusa.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Esquema TEP -->
+                    <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6 text-center">Protocolo Angio-TC para TEP (Tromboembolismo Pulmonar)</h3>
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <div class="bg-slate-50 rounded-lg p-4 text-center border-2 border-slate-200">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                    <span class="font-bold text-indigo-600">1</span>
+                                </div>
+                                <h4 class="font-semibold text-slate-900 mb-1">Posicionamento</h4>
+                                <p class="text-sm text-slate-600">Dorsal decúbito, braços acima da cabeça</p>
+                            </div>
+                            
+                            <div class="bg-slate-50 rounded-lg p-4 text-center border-2 border-slate-200">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                    <span class="font-bold text-indigo-600">2</span>
+                                </div>
+                                <h4 class="font-semibold text-slate-900 mb-1">Teste Bolus</h4>
+                                <p class="text-sm text-slate-600">Monitoramento da artéria pulmonar</p>
+                            </div>
+                            
+                            <div class="bg-slate-50 rounded-lg p-4 text-center border-2 border-slate-200">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                    <span class="font-bold text-indigo-600">3</span>
+                                </div>
+                                <h4 class="font-semibold text-slate-900 mb-1">Injeção</h4>
+                                <p class="text-sm text-slate-600">Contraste iodado 4-5 mL/s (80-100mL)</p>
+                            </div>
+                            
+                            <div class="bg-slate-50 rounded-lg p-4 text-center border-2 border-slate-200">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                    <span class="font-bold text-indigo-600">4</span>
+                                </div>
+                                <h4 class="font-semibold text-slate-900 mb-1">Aquisição</h4>
+                                <p class="text-sm text-slate-600">Fase arterial (11-15s após pico)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-red-50 border border-red-200 rounded-lg p-4">
+                            <h4 class="font-bold text-red-800 mb-2 flex items-center gap-2">
+                                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                                Sinais Diretos de TEP
+                            </h4>
+                            <div class="grid md:grid-cols-3 gap-4 text-sm text-red-700">
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold">1.</span>
+                                    <span>Defeito de enchimento na artéria pulmonar (trombo)</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold">2.</span>
+                                    <span>Truncamento abrupto do vaso</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold">3.</span>
+                                    <span>Imagem em "cavalo de xadrez" no lúmen</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABDOME -->
+                <div id="abdome" class="region-content hidden">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <!-- Sem Contraste -->
+                        <div class="protocol-card no-contrast bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="bg-emerald-500 text-white px-6 py-4 flex justify-between items-center">
+                                <h3 class="text-xl font-bold flex items-center gap-2">
+                                    <i data-lucide="layout-grid" class="w-6 h-6"></i>
+                                    TC de Abdome Simples
+                                </h3>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Sem Contraste</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 mb-2">Indicações Principais:</h4>
+                                    <ul class="space-y-2 text-slate-700">
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Cálculos renais e ureterais (urolitíase)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Calcificações abdominais (pâncreas, aorta)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Posicionamento de drenos/catheters</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Acompanhamento de hemorragia conhecida</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-emerald-500 mt-1">▸</span>
+                                            <span>Corpos estranhos</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                                    <h4 class="font-semibold text-slate-900 mb-2">TC de Urgência sem Contraste:</h4>
+                                    <p class="text-sm text-slate-700 mb-2">
+                                        <strong>Suspeita de urolitíase:</strong> Protocolo "stone protocol" - cortes finos (≤2,5mm) 
+                                        desde os rins até a bexiga, sem contraste.
+                                    </p>
+                                    <div class="bg-emerald-100 p-2 rounded text-xs text-emerald-800">
+                                        <strong>Sensibilidade:</strong> 95-98% para cálculos >3mm
+                                    </div>
+                                </div>
+
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-emerald-900 mb-2">Limitações:</h4>
+                                    <p class="text-sm text-emerald-800">
+                                        Não avalia adequadamente: parenquima hepático, pâncreas, 
+                                        adrenais, linfonodos, vascularização de órgãos.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Com Contraste -->
+                        <div class="protocol-card contrast bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="bg-amber-500 text-white px-6 py-4 flex justify-between items-center">
+                                <h3 class="text-xl font-bold flex items-center gap-2">
+                                    <i data-lucide="scan-line" class="w-6 h-6"></i>
+                                    TC de Abdome com Contraste
+                                </h3>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Com Contraste</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 mb-2">Indicações Principais:</h4>
+                                    <ul class="space-y-2 text-slate-700">
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Massas abdominais (caracterização)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Estadiamento oncológico</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Abscessos e coleções</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Trauma abdominal (hemorragia ativa)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Apendicite, diverticulite, colecistite</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">▸</span>
+                                            <span>Isquemia mesentérica</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                                    <h4 class="font-semibold text-slate-900 mb-2">Protocolo Multifásico:</h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between items-center p-2 bg-white rounded border-l-4 border-amber-400">
+                                            <div>
+                                                <span class="font-bold">Arterial</span>
+                                                <span class="text-slate-500 block text-xs">Aorta e artérias</span>
+                                            </div>
+                                            <span class="font-bold text-amber-600">20-35s</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-white rounded border-l-4 border-amber-500">
+                                            <div>
+                                                <span class="font-bold">Portal/Venosa</span>
+                                                <span class="text-slate-500 block text-xs">Fígado, baço, pâncreas</span>
+                                            </div>
+                                            <span class="font-bold text-amber-600">60-70s</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-white rounded border-l-4 border-amber-600">
+                                            <div>
+                                                <span class="font-bold">Equilíbrio/Tardia</span>
+                                                <span class="text-slate-500 block text-xs">Rins, lesões hipovasculares</span>
+                                            </div>
+                                            <span class="font-bold text-amber-600">3-5min</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-amber-900 mb-2">TC de Abdome Agudo:</h4>
+                                    <p class="text-sm text-amber-800">
+                                        <strong>Com contraste IV</strong> (e oral quando possível). 
+                                        Fase portal única na maioria dos casos. 
+                                        Exceção: hemorragia ativa (fase arterial também).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Esquema Fases Hepáticas -->
+                    <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6 text-center">Fases de Realce do Fígado</h3>
+                        <div class="relative">
+                            <div class="flex flex-col md:flex-row justify-between items-end h-64 mb-4 gap-2">
+                                <!-- Gráfico de barras simplificado -->
+                                <div class="flex-1 flex flex-col items-center justify-end">
+                                    <div class="w-full bg-indigo-200 rounded-t-lg relative group cursor-pointer" style="height: 20%">
+                                        <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                            20-30 HU
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-medium mt-2 text-center">Pré-contraste</span>
+                                </div>
+                                
+                                <div class="flex-1 flex flex-col items-center justify-end">
+                                    <div class="w-full bg-amber-300 rounded-t-lg relative group cursor-pointer" style="height: 85%">
+                                        <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                            150-200 HU (Aorta)
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-medium mt-2 text-center">Arterial<br>(20-35s)</span>
+                                </div>
+                                
+                                <div class="flex-1 flex flex-col items-center justify-end">
+                                    <div class="w-full bg-amber-500 rounded-t-lg relative group cursor-pointer" style="height: 100%">
+                                        <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                            120-140 HU (Pico Portal)
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-medium mt-2 text-center">Portal<br>(60-70s)</span>
+                                </div>
+                                
+                                <div class="flex-1 flex flex-col items-center justify-end">
+                                    <div class="w-full bg-amber-600 rounded-t-lg relative group cursor-pointer" style="height: 60%">
+                                        <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                            80-100 HU
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-medium mt-2 text-center">Equilíbrio<br>(2-3min)</span>
+                                </div>
+                                
+                                <div class="flex-1 flex flex-col items-center justify-end">
+                                    <div class="w-full bg-purple-500 rounded-t-lg relative group cursor-pointer" style="height: 40%">
+                                        <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                            50-70 HU
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-medium mt-2 text-center">Tardia<br>(5-15min)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border-t border-slate-300 pt-4">
+                                <div class="grid md:grid-cols-3 gap-4 text-sm">
+                                    <div class="p-3 bg-amber-50 rounded-lg border border-amber-200">
+                                        <span class="font-bold text-amber-800">Fase Arterial:</span>
+                                        <span class="text-amber-700"> Melhor para HCC, hipervascularização, arteriografia</span>
+                                    </div>
+                                    <div class="p-3 bg-amber-100 rounded-lg border border-amber-300">
+                                        <span class="font-bold text-amber-800">Fase Portal:</span>
+                                        <span class="text-amber-700"> Melhor para metástases, avaliação global hepática</span>
+                                    </div>
+                                    <div class="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                                        <span class="font-bold text-purple-800">Fase Tardia:</span>
+                                        <span class="text-purple-700"> Caracterização de lesões, colangiocarcinoma</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outras regiões (Pelve, Vasos, MS) - Estrutura similar -->
+                <div id="pelve" class="region-content hidden">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="protocol-card no-contrast bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="bg-emerald-500 text-white px-6 py-4">
+                                <h3 class="text-xl font-bold">TC de Pelve Simples</h3>
+                            </div>
+                            <div class="p-6">
+                                <ul class="space-y-2 text-slate-700">
+                                    <li>• Cálculos vesicais</li>
+                                    <li>• Fraturas pélvicas</li>
+                                    <li>• Posicionamento de dispositivos</li>
+                                    <li>• Calcificações prostáticas/uterinas</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="protocol-card contrast bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="bg-amber-500 text-white px-6 py-4">
+                                <h3 class="text-xl font-bold">TC de Pelve com Contraste</h3>
+                            </div>
+                            <div class="p-6">
+                                <ul class="space-y-2 text-slate-700">
+                                    <li>• Neoplasias ginecológicas/urológicas</li>
+                                    <li>• Abscessos pélvicos</li>
+                                    <li>• Doença inflamatória pélvica</li>
+                                    <li>• Fístulas</li>
+                                    <li>• Linfonodos</li>
+                                </ul>
+                                <div class="mt-4 p-3 bg-amber-50 rounded text-sm text-amber-800">
+                                    <strong>Nota:</strong> Contraste retal (gás ou iodado) pode ser usado para distensão de reto/sigmoide em câncer retal.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="vasos" class="region-content hidden">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-6">Angiotomografia (Angio-TC)</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-indigo-50 rounded-xl p-6 border-2 border-indigo-200">
+                                <h4 class="font-bold text-indigo-900 mb-3 flex items-center gap-2">
+                                    <i data-lucide="heart" class="w-5 h-5"></i>
+                                    Aorta Torácica/Abdominal
+                                </h4>
+                                <ul class="text-sm text-indigo-800 space-y-1">
+                                    <li>• Aneurisma</li>
+                                    <li>• Dissecção</li>
+                                    <li>• Trauma</li>
+                                    <li>• Fístula</li>
+                                </ul>
+                                <div class="mt-3 pt-3 border-t border-indigo-200">
+                                    <span class="text-xs font-bold text-indigo-600">Fase: Arterial (20-30s)</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-indigo-50 rounded-xl p-6 border-2 border-indigo-200">
+                                <h4 class="font-bold text-indigo-900 mb-3 flex items-center gap-2">
+                                    <i data-lucide="activity" class="w-5 h-5"></i>
+                                    Artérias Periféricas
+                                </h4>
+                                <ul class="text-sm text-indigo-800 space-y-1">
+                                    <li>• Doença arterial periférica</li>
+                                    <li>• Aneurismas</li>
+                                    <li>• Fístulas arteriovenosas</li>
+                                    <li>• Pré-cirurgia</li>
+                                </ul>
+                                <div class="mt-3 pt-3 border-t border-indigo-200">
+                                    <span class="text-xs font-bold text-indigo-600">Fase: Arterial (25-35s)</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-indigo-50 rounded-xl p-6 border-2 border-indigo-200">
+                                <h4 class="font-bold text-indigo-900 mb-3 flex items-center gap-2">
+                                    <i data-lucide=" veins" class="w-5 h-5"></i>
+                                    Veias (Flebografia)
+                                </h4>
+                                <ul class="text-sm text-indigo-800 space-y-1">
+                                    <li>• TVP (trombose venosa profunda)</li>
+                                    <li>• Síndrome de May-Thurner</li>
+                                    <li>• Varizes pélvicas</li>
+                                    <li>• Malformações venosas</li>
+                                </ul>
+                                <div class="mt-3 pt-3 border-t border-indigo-200">
+                                    <span class="text-xs font-bold text-indigo-600">Fase: Venosa (60-120s)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-lg p-6 border border-slate-200">
+                            <h4 class="font-bold text-slate-900 mb-4">Técnica de Aquisição (Bolus Tracking):</h4>
+                            <div class="flex flex-col md:flex-row items-center gap-4">
+                                <div class="flex-1 text-center p-4 bg-white rounded-lg shadow">
+                                    <div class="text-2xl font-bold text-indigo-600 mb-1">ROI</div>
+                                    <div class="text-sm text-slate-600">Região de Interesse no vaso alvo</div>
+                                </div>
+                                <i data-lucide="arrow-right" class="w-6 h-6 text-slate-400 hidden md:block"></i>
+                                <div class="flex-1 text-center p-4 bg-white rounded-lg shadow">
+                                    <div class="text-2xl font-bold text-indigo-600 mb-1">100-150 HU</div>
+                                    <div class="text-sm text-slate-600">Threshold de disparo</div>
+                                </div>
+                                <i data-lucide="arrow-right" class="w-6 h-6 text-slate-400 hidden md:block"></i>
+                                <div class="flex-1 text-center p-4 bg-white rounded-lg shadow">
+                                    <div class="text-2xl font-bold text-indigo-600 mb-1">5-8s</div>
+                                    <div class="text-sm text-slate-600">Delay para aquisição</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ms" class="region-content hidden">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="protocol-card no-contrast bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="bg-emerald-500 text-white px-6 py-4">
+                                <h3 class="text-xl font-bold">TC de Coluna Simples</h3>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-slate-700 mb-4">
+                                    <strong>Principal indicação:</strong> Avaliação óssea detalhada
+                                </p>
+                                <ul class="space-y-2 text-slate-700 text-sm">
+                                    <li>• Fraturas (complexidade, fragmentos)</li>
+                                    <li>• Degeneração discal/artrosica</li>
+                                    <li>• Estenose de canal</li>
+                                    <li>• Escoliose (medidas de Cobb)</li>
+                                    <li>• Tumores ósseos (matriz)</li>
+                                    <li>• Pós-operatório de cirurgia de coluna</li>
+                                </ul>
+                                <div class="mt-4 p-3 bg-emerald-50 rounded text-sm text-emerald-800">
+                                    <strong>Reconstruções:</strong> Sagital e coronal obrigatórias. 
+                                    Janela óssea (WW 2000, WL 400) e de partes moles.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="protocol-card contrast bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="bg-amber-500 text-white px-6 py-4">
+                                <h3 class="text-xl font-bold">TC de Partes Moles com Contraste</h3>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-slate-700 mb-4">
+                                    <strong>Indicações:</strong> Processos de partes moles
+                                </p>
+                                <ul class="space-y-2 text-slate-700 text-sm">
+                                    <li>• Abscessos de partes moles</li>
+                                    <li>• Celulite/necrose fasciite</li>
+                                    <li>• Tumores de tecidos moles (caracterização)</li>
+                                    <li>• Pseudoaneurismas</li>
+                                    <li>• Fístulas</li>
+                                </ul>
+                                <div class="mt-4 p-3 bg-amber-50 rounded text-sm text-amber-800">
+                                    <strong>Técnica:</strong> Cortes finos (≤2mm), fase venosa (60-70s). 
+                                    Reconstruções multiplanares essenciais.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-white rounded-xl shadow-lg p-6">
+                        <h4 class="text-lg font-bold text-slate-900 mb-4">TC de Articulações</h4>
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <div class="p-4 bg-slate-50 rounded-lg text-center">
+                                <i data-lucide="bone" class="w-8 h-8 text-slate-600 mx-auto mb-2"></i>
+                                <h5 class="font-semibold text-slate-900">Ombro</h5>
+                                <p class="text-xs text-slate-600 mt-1">Fraturas, luxações, artropatias</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-lg text-center">
+                                <i data-lucide="bone" class="w-8 h-8 text-slate-600 mx-auto mb-2"></i>
+                                <h5 class="font-semibold text-slate-900">Joelho</h5>
+                                <p class="text-xs text-slate-600 mt-1">Fraturas, osteoartrite (subcondral)</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-lg text-center">
+                                <i data-lucide="bone" class="w-8 h-8 text-slate-600 mx-auto mb-2"></i>
+                                <h5 class="font-semibold text-slate-900">Quadril</h5>
+                                <p class="text-xs text-slate-600 mt-1">Fraturas do colo femoral, artrose</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-lg text-center">
+                                <i data-lucide="bone" class="w-8 h-8 text-slate-600 mx-auto mb-2"></i>
+                                <h5 class="font-semibold text-slate-900">Tornozelo/Pé</h5>
+                                <p class="text-xs text-slate-600 mt-1">Trauma complexo, articulações</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <p class="text-sm text-blue-800">
+                                <strong>Nota:</strong> TC de articulações geralmente é realizada <strong>sem contraste</strong>, 
+                                exceto quando há suspeita de infecção séptica ou processos inflamatórios que necessitem 
+                                avaliação de realce sinovial.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: Fases do Contraste -->
+        <section id="fases" class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-3xl p-8">
+            <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Fases Dinâmicas do Contraste</h2>
+            
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Fase não contrastada -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform">
+                    <div class="h-2 bg-slate-400"></div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mb-4">
+                            <span class="font-bold text-slate-600">0s</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Não Contrastada</h3>
+                        <p class="text-sm text-slate-600 mb-4">Baseline para comparação. Detecta calcificações e sangramento agudo.</p>
+                        <div class="text-xs space-y-1">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Densidade:</span>
+                                <span class="font-medium">30-50 HU</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Uso:</span>
+                                <span class="font-medium">Baseline</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase arterial -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform">
+                    <div class="h-2 bg-red-500"></div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
+                            <span class="font-bold text-red-600">20s</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Arterial</h3>
+                        <p class="text-sm text-slate-600 mb-4">Máximo realce arterial. Ideal para lesões hipervasculares.</p>
+                        <div class="text-xs space-y-1">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Aorta:</span>
+                                <span class="font-medium">200+ HU</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Fígado:</span>
+                                <span class="font-medium">50-70 HU</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase portal -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform ring-2 ring-amber-400">
+                    <div class="h-2 bg-amber-500"></div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                            <span class="font-bold text-amber-600">60s</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Portal/Venosa</h3>
+                        <p class="text-sm text-slate-600 mb-4">Pico de realce hepático. Melhor fase para metástases.</p>
+                        <div class="text-xs space-y-1">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Fígado:</span>
+                                <span class="font-medium">120-140 HU</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Veia porta:</span>
+                                <span class="font-medium">Densa</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 px-2 py-1 bg-amber-100 text-amber-800 text-xs rounded text-center font-bold">
+                            FASE MAIS UTILIZADA
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase tardia -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform">
+                    <div class="h-2 bg-purple-500"></div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                            <span class="font-bold text-purple-600">3-5m</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Tardia/Equilíbrio</h3>
+                        <p class="text-sm text-slate-600 mb-4">Equilíbrio vascular. Útil para rins e caracterização.</p>
+                        <div class="text-xs space-y-1">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Rins:</span>
+                                <span class="font-medium">Excreção</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Fígado:</span>
+                                <span class="font-medium">80-100 HU</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-white rounded-xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold text-slate-900 mb-4">Quando usar múltiplas fases?</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 bg-amber-500 text-white rounded-full flex items-center justify-center text-xs">1</span>
+                            Carcinoma Hepatocelular (CHC)
+                        </h4>
+                        <p class="text-sm text-slate-600 mb-3">
+                            <strong>Trifásico:</strong> Pré-contraste + Arterial + Portal + Tardia (3-5min)
+                        </p>
+                        <div class="text-xs bg-slate-50 p-2 rounded border-l-2 border-amber-500">
+                            Padrão de realce: hipervascular arterial com "washout" na fase portal/tardia
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 bg-amber-500 text-white rounded-full flex items-center justify-center text-xs">2</span>
+                            Pancreas
+                        </h4>
+                        <p class="text-sm text-slate-600 mb-3">
+                            <strong>Bifásico:</strong> Arterial (pancreático) + Portal
+                        </p>
+                        <div class="text-xs bg-slate-50 p-2 rounded border-l-2 border-amber-500">
+                            Fase arterial (35-40s): pico de realce pancreático para detectar adenocarcinoma (hipodenso)
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 bg-amber-500 text-white rounded-full flex items-center justify-center text-xs">3</span>
+                            Rins
+                        </h4>
+                        <p class="text-sm text-slate-600 mb-3">
+                            <strong>Bifásico:</strong> Corticomedular (25-30s) + Nefrográfica (80-100s)
+                        </p>
+                        <div class="text-xs bg-slate-50 p-2 rounded border-l-2 border-amber-500">
+                            Corticomedular: diferencia córtico e medular. Nefrográfica: melhor para lesões e coletor
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 bg-amber-500 text-white rounded-full flex items-center justify-center text-xs">4</span>
+                            Aorta/Trauma
+                        </h4>
+                        <p class="text-sm text-slate-600 mb-3">
+                            <strong>Arterial única</strong> ou <strong>Arterial + Tardia</strong> (embolização)
+                        </p>
+                        <div class="text-xs bg-slate-50 p-2 rounded border-l-2 border-amber-500">
+                            Fase tardia (2-3min) útil para detectar extravasamento ativo de contraste (hemorragia)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 5: Parâmetros Técnicos -->
+        <section id="parametros" class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Parâmetros Técnicos e Dose</h2>
+                <p class="text-slate-600">Otimização da qualidade de imagem vs redução de dose</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Coluna 1: Parâmetros -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="sliders" class="w-5 h-5 text-indigo-600"></i>
+                        Aquisição
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-medium text-slate-700">Espessura de corte</span>
+                            </div>
+                            <div class="text-sm text-slate-600 space-y-1">
+                                <div class="flex justify-between">
+                                    <span>Rotina:</span>
+                                    <span class="font-mono font-medium">2.5-5 mm</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Alta resolução:</span>
+                                    <span class="font-mono font-medium">0.6-1.25 mm</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-slate-100 pb-3">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-medium text-slate-700">Intervalo de corte</span>
+                            </div>
+                            <div class="text-sm text-slate-600">
+                                <div class="flex justify-between">
+                                    <span>Contínuo:</span>
+                                    <span class="font-mono font-medium">0-1.25 mm</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Rotina:</span>
+                                    <span class="font-mono font-medium">Igual à espessura</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-slate-100 pb-3">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-medium text-slate-700">Pitch</span>
+                            </div>
+                            <div class="text-sm text-slate-600">
+                                <div class="flex justify-between">
+                                    <span>Padrão:</span>
+                                    <span class="font-mono font-medium">0.6-1.2</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Alta qualidade:</span>
+                                    <span class="font-mono font-medium">0.6-0.8</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-medium text-slate-700">Reconstrução</span>
+                            </div>
+                            <div class="text-sm text-slate-600">
+                                <div class="flex justify-between">
+                                    <span>Partes moles:</span>
+                                    <span class="font-mono font-medium">Suave (B30f)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Osso:</span>
+                                    <span class="font-mono font-medium">Osso (B70f)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Pulmão:</span>
+                                    <span class="font-mono font-medium">Pulmão (B50f)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Janelas -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="eye" class="w-5 h-5 text-indigo-600"></i>
+                        Janelas de Visualização
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-slate-50 p-3 rounded-lg border-l-4 border-slate-400">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-slate-800">Partes Moles</span>
+                            </div>
+                            <div class="text-sm font-mono text-slate-600">
+                                WW: 400 | WL: 40
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">Abdome, mediastino, músculos</div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-lg border-l-4 border-slate-600">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-slate-800">Pulmão</span>
+                            </div>
+                            <div class="text-sm font-mono text-slate-600">
+                                WW: 1500 | WL: -600
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">Parenquima pulmonar</div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-lg border-l-4 border-slate-800">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-slate-800">Osso</span>
+                            </div>
+                            <div class="text-sm font-mono text-slate-600">
+                                WW: 2000-4000 | WL: 400-700
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">Fraturas, calcificações</div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-lg border-l-4 border-indigo-400">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-slate-800">Cérebro</span>
+                            </div>
+                            <div class="text-sm font-mono text-slate-600">
+                                WW: 80 | WL: 40
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">Parenquima cerebral</div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-lg border-l-4 border-indigo-600">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-slate-800">Janela Larga</span>
+                            </div>
+                            <div class="text-sm font-mono text-slate-600">
+                                WW: 400 | WL: 40
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">Hemorragia subaracnoide</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna 3: Dose -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="shield" class="w-5 h-5 text-indigo-600"></i>
+                        Dose e Segurança
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+                            <h4 class="font-bold text-green-800 text-sm mb-2">Doses Típicas (mSv)</h4>
+                            <div class="space-y-1 text-xs">
+                                <div class="flex justify-between">
+                                    <span>TC Crânio:</span>
+                                    <span class="font-mono font-bold">2-4</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>TC Tórax:</span>
+                                    <span class="font-mono font-bold">7-10</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>TC Abdome:</span>
+                                    <span class="font-mono font-bold">8-14</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Angio-TC:</span>
+                                    <span class="font-mono font-bold">10-20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                            <h4 class="font-bold text-blue-800 text-sm mb-2">Estratégias de Redução</h4>
+                            <ul class="text-xs text-blue-700 space-y-1">
+                                <li>• Modulação de dose automática (CareDose)</li>
+                                <li>• Reconstrução iterativa (SAFIRE, ASiR)</li>
+                                <li>• Protocolos de baixa dose (screening)</li>
+                                <li>• Limitar Z-axis (topograma preciso)</li>
+                                <li>• Proteção de órgãos sensíveis</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+                            <h4 class="font-bold text-amber-800 text-sm mb-2">Contraste Iodado</h4>
+                            <div class="text-xs text-amber-700 space-y-1">
+                                <p><strong>Concentração:</strong> 300-400 mg I/mL</p>
+                                <p><strong>Dose:</strong> 1.5-2 mL/kg (máx 100-150mL)</p>
+                                <p><strong>Taxa:</strong> 3-5 mL/s (injetor automático)</p>
+                                <p><strong>Flush:</strong> Soro fisiológico 30-50mL</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela de Protocolos Resumida -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden mt-8">
+                <div class="px-6 py-4 bg-slate-800 text-white">
+                    <h3 class="text-lg font-bold">Resumo de Protocolos por Indicação</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="px-4 py-3 text-left font-semibold text-slate-700">Indicação</th>
+                                <th class="px-4 py-3 text-left font-semibold text-slate-700">Contraste</th>
+                                <th class="px-4 py-3 text-left font-semibold text-slate-700">Fases</th>
+                                <th class="px-4 py-3 text-left font-semibold text-slate-700">Observações</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-medium">Trauma cranioencefálico</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded text-xs">Não</span></td>
+                                <td class="px-4 py-3">Única</td>
+                                <td class="px-4 py-3 text-slate-600">Janela de cérebro e osso</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-medium">AVC isquêmico agudo</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded text-xs">Não</span></td>
+                                <td class="px-4 py-3">Única</td>
+                                <td class="px-4 py-3 text-slate-600">Cortes finos (≤2,5mm), janela larga</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-medium">Neoplasia cerebral</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-xs">Sim</span></td>
+                                <td class="px-4 py-3">Venosa (60-90s)</td>
+                                <td class="px-4 py-3 text-slate-600">Reconstruções multiplanares</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-medium">Urolitíase</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded text-xs">Não</span></td>
+                                <td class="px-4 py-3">Única</td>
+                                <td class="px-4 py-3 text-slate-600">Cortes finos (≤2mm), janela de osso para cálculos</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-medium">Massa renal</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-xs">Sim</span></td>
+                                <td class="px-4 py-3">Corticomedular + Nefrográfica</td>
+                                <td class="px-4 py-3 text-slate-600">Caracterização de complexo renal</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-medium">CHC / Metástases hepáticas</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-xs">Sim</span></td>
+                                <td class="px-4 py-3">Trifásico</td>
+                                <td class="px-4 py-3 text-slate-600">Arterial, portal e tardia (3-5min)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-medium">TEP</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-xs">Sim</span></td>
+                                <td class="px-4 py-3">Arterial (15-25s)</td>
+                                <td class="px-4 py-3 text-slate-600">Bolus tracking na artéria pulmonar</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-medium">Dissecção de aorta</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-xs">Sim</span></td>
+                                <td class="px-4 py-3">Arterial</td>
+                                <td class="px-4 py-3 text-slate-600">Torax + abdome + pelve (TAP)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-medium">Apendicite</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-xs">Sim</span></td>
+                                <td class="px-4 py-3">Portal (única)</td>
+                                <td class="px-4 py-3 text-slate-600">Cortes finos da fossa ilíaca direita</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-medium">Screening câncer de pulmão</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded text-xs">Não</span></td>
+                                <td class="px-4 py-3">Única (baixa dose)</td>
+                                <td class="px-4 py-3 text-slate-600">20-30 mAs, espiral</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checklist Final -->
+        <section class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-8 text-white">
+            <h2 class="text-2xl font-bold mb-6 text-center">Checklist Pré-Exame</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Identificação</h3>
+                    <ul class="text-sm space-y-1 opacity-90">
+                        <li>• Verificar identidade do paciente</li>
+                        <li>• Confirmar indicação clínica</li>
+                        <li>• Verificar exames anteriores</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="activity" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Avaliação Clínica</h3>
+                    <ul class="text-sm space-y-1 opacity-90">
+                        <li>• TFG (creatinina recente)</li>
+                        <li>• História de alergia ao contraste</li>
+                        <li>• Uso de metformina</li>
+                        <li>• Estado de hidratação</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Preparação Técnica</h3>
+                    <ul class="text-sm space-y-1 opacity-90">
+                        <li>• Jejum 4-6h (se contraste)</li>
+                        <li>• Acesso venoso calibroso</li>
+                        <li>• Remoção de objetos metálicos</li>
+                        <li>• Treinamento para apneia</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Segurança</h3>
+                    <ul class="text-sm space-y-1 opacity-90">
+                        <li>• Verificar gravidez</li>
+                        <li>• Consentimento informado</li>
+                        <li>• Acesso de emergência disponível</li>
+                        <li>• Bomba de contraste calibrada</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-4 mt-16">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i data-lucide="scan" class="w-6 h-6 text-indigo-400"></i>
+                <span class="text-white font-bold text-lg">Protocolos TC</span>
+            </div>
+            <p class="mb-4">Guia de referência para técnicos radiologistas e radiologistas por Prof. Eduardo Frick</p>
+            <div class="text-sm">
+                <p>Referências: Manual de Procedimentos da Sociedade Brasileira de Radiologia (SBR), 
+                Guidelines ACR (American College of Radiology), European Society of Radiology (ESR).</p>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-800 text-xs">
+                <p>Este material é destinado a fins educacionais e não substitui o julgamento clínico individual.</p>
+                <p class="mt-2">© 2026 - Protocolos em Tomografia Computadorizada</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Função para alternar regiões
+        function switchRegion(regionId) {
+            // Esconder todos os conteúdos
+            document.querySelectorAll('.region-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remover classe active de todos os tabs
+            document.querySelectorAll('.region-tab').forEach(tab => {
+                tab.classList.remove('active', 'ring-2', 'ring-indigo-500', 'bg-indigo-50');
+            });
+            
+            // Mostrar conteúdo selecionado
+            document.getElementById(regionId).classList.remove('hidden');
+            
+            // Adicionar classe active ao tab selecionado
+            const activeTab = document.querySelector(`[data-region="${regionId}"]`);
+            activeTab.classList.add('active', 'ring-2', 'ring-indigo-500', 'bg-indigo-50');
+        }
+
+        // Inicializar com a primeira região ativa
+        document.addEventListener('DOMContentLoaded', function() {
+            switchRegion('cranio');
+        });
+
+        // Smooth scroll para links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animação de entrada para cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animação
+        document.querySelectorAll('.protocol-card, .bg-white.rounded-xl').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
